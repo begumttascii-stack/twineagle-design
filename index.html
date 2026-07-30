@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Etiketleri -->
+    <title>Twin Eagle Design | İç Dekorasyon & Design</title>
+    <meta name="description" content="Ankara merkezli Twin Eagle Design; iç dekorasyon, design, alçıpan, boya, fayans, mantolama ve anahtar teslim uygulama hizmetleri sunar. Hayalinizdeki mekanları gerçeğe dönüştürüyoruz." />
+    <meta name="keywords" content="iç dekorasyon, design, ankara dekorasyon, iç dizayn, alçıpan, mantolama, boya badana, anahtar teslim tadilat, twin eagle design" />
+    <meta name="author" content="Twin Eagle Design" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Favicon (Tarayıcı Sekme İkonu) -->
+    <link rel="icon" type="image/webp" href="logo.webp">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+    
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { font-family: "Montserrat", sans-serif; background-color: #ffffff; color: #333; overflow-x: hidden; }
+
+      section { scroll-margin-top: 80px; padding: 80px 8%; } 
+
+      /* Navbar */
+      nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; background: #fff; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+      .logo-box { display: flex; align-items: center; gap: 15px; }
+      .logo-box img { height: 65px; } 
+      .brand-name { font-family: "Playfair Display", serif; font-size: 1.4rem; line-height: 1.1; color: #000; }
+      .design-text { font-size: 0.75rem; letter-spacing: 3px; display: block; font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+      
+      .menu { display: flex; gap: 25px; list-style: none; font-size: 0.85rem; font-weight: 600; align-items: center; }
+      .menu a { text-decoration: none; color: #333; transition: color 0.3s; }
+      .menu a:hover { color: #d4a373; }
+      
+      /* WhatsApp Butonu */
+      .whatsapp-btn { 
+        background: #25d366; 
+        color: white !important; 
+        padding: 9px 18px; 
+        border-radius: 50px; 
+        text-decoration: none; 
+        font-size: 0.85rem; 
+        font-weight: 600; 
+        display: inline-flex; 
+        align-items: center; 
+        transition: background 0.3s ease;
+      }
+      .whatsapp-btn:hover { background: #20ba5a; }
+
+      /* Hamburger Menü Butonu */
+      .hamburger { display: none; cursor: pointer; font-size: 1.8rem; background: none; border: none; color: #333; }
+
+      /* Hero */
+      .hero { background: url('arkaplan.webp') no-repeat center center; background-size: cover; height: 100vh; display: flex; align-items: center; }
+      .hero-content { max-width: 750px; width: 100%; }
+      .hero h1 { font-family: "Playfair Display", serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 20px; }
+      .hero-text-block { font-size: clamp(0.9rem, 2.5vw, 1rem); margin-bottom: 35px; line-height: 1.6; }
+      .features { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+      .feature-item { text-align: center; width: 100px; } 
+      .feature-item img { width: 55px; height: 55px; margin-bottom: 12px; object-fit: contain; }
+      .feature-item p { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; line-height: 1.3; }
+
+      /* Hakkımızda */
+      .hakkimizda-section { display: flex; gap: 50px; align-items: flex-start; background: #f4f0eb; border-top: 1px solid #e7dfd5; border-bottom: 1px solid #e7dfd5; }
+      .hakkimizda-text { flex: 1; }
+      .hakkimizda-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 25px; color: #1a1a1a; }
+      .hakkimizda-text p { font-size: 1rem; line-height: 1.7; margin-bottom: 20px; color: #4a4540; }
+      .resim-kartlari { flex: 1.5; display: flex; gap: 20px; flex-wrap: wrap; }
+      .kart { flex: 1; min-width: 180px; background: #fff; padding: 15px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+      .kart img { width: 100%; height: 180px; object-fit: cover; border-radius: 4px; }
+      .kart h3 { margin: 12px 0 8px; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a; }
+      .kart p { font-size: 0.85rem; color: #666; line-height: 1.4; }
+
+      /* Hizmetler Bölümü */
+      .hizmetler-main { background: #ffffff; text-align: center; }
+      .hizmet-header { margin-bottom: 50px; }
+      .hizmet-header h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 15px; color: #1a1a1a; }
+      .hizmet-header p { font-size: 1rem; color: #666; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+      .hizmet-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        text-align: left;
+      }
+      .hizmet-card {
+        background: #fdfcfb;
+        border: 1px solid #e7dfd5;
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hizmet-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      }
+      .hizmet-img-container {
+        width: 100%;
+        height: 260px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        background: #f4f0eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hizmet-img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: transform 0.4s ease;
+        padding: 10px;
+      }
+      .hizmet-img-container:hover img {
+        transform: scale(1.05);
+      }
+      .hizmet-img-container::after {
+        content: "🔍 Büyüt";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 5px 10px;
+        font-size: 0.75rem;
+        border-radius: 4px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .hizmet-img-container:hover::after {
+        opacity: 1;
+      }
+      .hizmet-content {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: space-between;
+      }
+      .hizmet-content h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.25rem;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+      }
+      .hizmet-content p {
+        font-size: 0.9rem;
+        color: #555;
+        line-height: 1.5;
+      }
+
+      /* Lightbox Modal Stilleri */
+      .lightbox-modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .lightbox-modal.active {
+        display: flex;
+      }
+      .lightbox-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+      }
+      .lightbox-content img {
+        max-width: 100%;
+        max-height: 85vh;
+        border-radius: 6px;
+        object-fit: contain;
+        box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+      }
+      .lightbox-close {
+        position: absolute;
+        top: -40px;
+        right: 0;
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 2.2rem;
+        cursor: pointer;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+      .lightbox-close:hover {
+        color: #d4a373;
+      }
+
+      /* Referanslar */
+      .referanslar-main { background: #f9f8f6; text-align: center; }
+      .ref-header { margin-bottom: 40px; }
+      .ref-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 15px; color: #1a1a1a; }
+      .ref-header p { font-size: 1rem; color: #666; } 
+
+      .marquee-container { background-color: #f4f0eb; width: 100%; overflow: hidden; padding: 20px 0; margin-bottom: 60px; border-radius: 6px; border: 1px solid #e7dfd5; }
+      .marquee-inner { display: flex; width: max-content; animation: scrollRight 25s linear infinite; }
+      .marquee-inner span { margin: 0 30px; font-weight: 600; font-size: 1rem; color: #333; white-space: nowrap; }
+
+      @keyframes scrollRight {
+        from { transform: translateX(-50%); }
+        to { transform: translateX(0%); }
+      }
+
+      /* Müşteri Yorumları */
+      .testimonials-grid { 
+        display: grid; 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 25px; 
+        text-align: left; 
+      }
+      .testimonial-card { 
+        background: #ffffff; 
+        border: 1px solid #e7dfd5; 
+        padding: 25px; 
+        border-radius: 8px; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: space-between; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.02); 
+      }
+      .stars { color: #d4a373; font-size: 1.1rem; margin-bottom: 15px; letter-spacing: 2px; }
+      .testimonial-text { font-size: 1rem; line-height: 1.6; color: #444; margin-bottom: 25px; font-style: italic; }
+      .client-info h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #111; margin-bottom: 4px; }
+      .client-info span { font-size: 0.8rem; color: #777; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; display: block; }
+      .client-info .company { font-size: 0.75rem; color: #2980b9; font-weight: 500; text-transform: none; letter-spacing: normal; margin-top: 2px; }
+
+      .scroll-hint {
+        display: none;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #888;
+        margin-top: 15px;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+
+      /* İletişim Bölümü */
+      .iletisim-main { background: #2c221e; color: #fff; padding-top: 80px; padding-bottom: 60px; }
+      .iletisim-baslik { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 40px; font-weight: 700; }
+      
+      .iletisim-detaylar { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 20px; flex-wrap: wrap; }
+      .iletisim-sol { flex: 1; min-width: 280px; }
+      .iletisim-sol h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; color: #fdfbf7; }
+      .iletisim-sol p { font-size: 1rem; line-height: 1.6; color: #ddd; margin-bottom: 20px; }
+
+      .iletisim-sag { flex: 1; min-width: 280px; text-align: right; }
+      .iletisim-sag h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 15px; color: #fff; }
+      .iletisim-sag .tel-no { font-size: 1.5rem; color: #d4a373; font-weight: 700; text-decoration: none; display: block; margin-bottom: 10px; }
+      .iletisim-sag .mail-adres { font-size: 1rem; color: #ddd; text-decoration: none; display: block; margin-bottom: 20px; }
+
+      .footer-alt { text-align: center; border-top: 1px solid rgba(255,255,255,0.15); margin-top: 40px; padding-top: 25px; font-size: 0.85rem; color: #aaa; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+
+
+      /* ==========================================
+         RESPONSIVE (MOBİL & TABLET) AYARLARI 
+         ========================================== */
+      @media (max-width: 992px) {
+        section { padding: 50px 5%; }
+        nav { padding: 15px 5%; }
+        
+        .hamburger { display: block; }
+        
+        .menu {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: #fff;
+          padding: 20px 0;
+          box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+          text-align: center;
+          gap: 15px;
+        }
+        .menu.active { display: flex; }
+        
+        .hakkimizda-section { flex-direction: column; gap: 30px; }
+        .iletisim-sag { text-align: left; }
+
+        .hizmet-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .testimonials-grid { 
+          display: flex; 
+          overflow-x: auto; 
+          scroll-snap-type: x mandatory; 
+          gap: 15px; 
+          padding-bottom: 15px; 
+          -webkit-overflow-scrolling: touch; 
+        }
+        .testimonials-grid::-webkit-scrollbar { 
+          display: none; 
+        }
+        .testimonial-card { 
+          min-width: 85vw; 
+          max-width: 85vw;
+          flex: 0 0 auto; 
+          scroll-snap-align: center; 
+        }
+
+        .scroll-hint { 
+          display: block; 
+        }
+      }
+
+      @media (max-width: 576px) {
+        .brand-name { font-size: 1.1rem; }
+        .logo-box img { height: 45px; }
+        .iletisim-baslik { font-size: 2rem; }
+        .footer-alt { justify-content: center; text-align: center; }
+        
+        .features {
+          gap: 15px;
+        }
+        .feature-item {
+          width: 90px;
+        }
+      }
+    </style>
+</head>
+<body>
+
+    <nav>
+      <div class="logo-box">
+        <img src="logo.webp" alt="Logo" />
+        <div class="brand-name">TWIN EAGLE <span class="design-text">DESIGN</span></div>
+      </div>
+      
+      <!-- Hamburger Buton -->
+      <button class="hamburger" id="hamburger-btn">&#9776;</button>
+
+      <ul class="menu" id="nav-menu">
+        <li><a href="#anasayfa" class="nav-link">ANA SAYFA</a></li>
+        <li><a href="#hakkimizda" class="nav-link">HAKKIMIZDA</a></li>
+        <li><a href="#hizmetler" class="nav-link">HİZMETLER</a></li>
+        <li><a href="#referanslar" class="nav-link">REFERANSLAR</a></li>
+        <li><a href="#iletisim" class="nav-link">İLETİŞİM</a></li>
+        <li>
+          <a href="https://wa.me/905374455055" target="_blank" class="whatsapp-btn">WhatsApp</a>
+        </li>
+      </ul>
+    </nav>
+
+    <section id="anasayfa" class="hero">
+      <div class="hero-content">
+        <h1>Hayalinizdeki<br>Mekânları<br>Gerçeğe Dönüştürüyoruz.</h1>
+        <div class="hero-text-block">Modern tasarım anlayışımız ve kaliteli işçiliğimizle,<br />yaşam alanlarınıza estetik ve fonksiyon kazandırıyoruz.</div>
+        <div class="features">
+          <div class="feature-item"><img src="ozgun-tasarim.webp" alt="Özgün Tasarım"><p>Özgün <br> Tasarımlar</p></div>
+          <div class="feature-item"><img src="iscilik.webp" alt="Kaliteli İşçilik"><p>Kaliteli <br> İşçilik</p></div>
+          <div class="feature-item"><img src="anahtar-teslim.webp" alt="Anahtar Teslim Projeler"><p>Anahtar Teslim <br> Projeler</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda" class="hakkimizda-section">
+      <div class="hakkimizda-text">
+        <h2>Yaşam Alanlarınıza<br>Değer Katıyoruz</h2>
+        <p>Sektördeki 15 yıllık tecrübemizle, Ankara merkezli olarak iç dekorasyon, design ve uygulama alanında müşterilerimize modern, estetik ve işlevsel yaşam alanları sunuyoruz.</p>
+        <p>Bizi diğerlerinden ayıran en önemli özelliğimiz; kaliteli işçilik, özgün tasarım anlayışı ve müşteri memnuniyetine verdiğimiz önemdir. Estetik, fonksiyonellik ve güveni bir araya getirerek, yaşam alanlarınıza değer katmak için her zaman yanınızdayız.</p>
+      </div>
+      <div class="resim-kartlari">
+        <div class="kart">
+          <img src="tasarim.webp" alt="Tasarım"><h3>TASARIM</h3>
+          <p>Yaratıcı ve çözüm odaklı yaklaşımlarla mekanlarınızı baştan yaratıyoruz.</p>
+        </div>
+        <div class="kart">
+          <img src="dekorasyon.webp" alt="Dekorasyon"><h3>DEKORASYON</h3>
+          <p>Tarzınızı yansıtan dokunuşlarla yaşam alanlarınıza kimlik kazandırıyoruz.</p>
+        </div>
+        <div class="kart">
+          <img src="uygulama.webp" alt="Uygulama"><h3>UYGULAMA</h3>
+          <p>Projelerinizi anahtar teslim, eksiksiz ve titizlikle hayata geçiriyoruz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER BÖLÜMÜ -->
+    <section id="hizmetler" class="hizmetler-main">
+      <div class="hizmet-header">
+        <h2>HİZMETLERİMİZ</h2>
+        <p>Yaşam alanlarınıza estetik ve kalite katacak profesyonel çözümler sunuyoruz.</p>
+      </div>
+
+      <div class="hizmet-grid">
+        <!-- 1. Alçı & Sıva -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="alci-siva.webp" alt="Alçı & Sıva">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Alçı & Sıva</h3>
+              <p>Modern ve sağlam yüzey uygulamaları ile kusursuz duvarlar elde ediyoruz.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Alçıpan Uygulamaları -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="alcipan.webp" alt="Alçıpan Uygulamaları">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Alçıpan Uygulamaları</h3>
+              <p>Asma tavan • TV Ünitesi • LED • Işık Bandı çözümleriyle mekanlarınıza değer katıyoruz.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Duvar Dekorasyonu -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="duvar-dekorasyonu.webp" alt="Duvar Dekorasyonu">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Duvar Dekorasyonu</h3>
+              <p>Panel ve şık çıta uygulamaları ile mekanlarınıza özgün bir karakter kazandırıyoruz.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Boya -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="boya.webp" alt="Boya">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Boya</h3>
+              <p>Kaliteli boya ve kusursuz işçilikle mekanlarınızın havasını tamamen yeniliyoruz.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Fayans -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="fayans.webp" alt="Fayans">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Fayans</h3>
+              <p>Banyo, mutfak ve zeminleriniz için titiz ve uzun ömürlü fayans döşeme hizmeti.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Dış Cephe Mantolama -->
+        <div class="hizmet-card">
+          <div class="hizmet-img-container">
+            <img src="mantolama.webp" alt="Dış Cephe Mantolama">
+          </div>
+          <div class="hizmet-content">
+            <div>
+              <h3>Dış Cephe Mantolama</h3>
+              <p>Bordex • Betopan • Fibercement ile binalarınızı korurken estetik görünüm sağlıyoruz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal Yapısı -->
+    <div class="lightbox-modal" id="lightboxModal">
+      <div class="lightbox-content">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <img src="" alt="Büyük Görsel" id="lightboxImg">
+      </div>
+    </div>
+
+    <section id="referanslar" class="referanslar-main">
+      <div class="ref-header">
+        <h2>GÜVEN VE KALİTENİN BULUŞTUĞU NOKTA</h2>
+        <p>Her detayı özenle hayata geçirerek birçok marka ve bireysel müşterimizin kazandığı güven.</p>
+      </div>
+      
+      <!-- Kayan Firma İsimleri Bandı -->
+      <div class="marquee-container">
+        <div class="marquee-inner">
+          <span>Band Mimarlık Mühendislik</span> • <span>Neva Destek Hizmetleri Mühendislik İnşaat Otomotiv</span> • <span>Design Talia</span> • <span>Özerka İnşaat Taahhüt</span> •  
+          <span>Band Mimarlık Mühendislik</span> • <span>Neva Destek Hizmetleri Mühendislik İnşaat Otomotiv</span> • <span>Design Talia</span> • <span>Özerka İnşaat Taahhüt</span>
+        </div>
+      </div>
+
+      <!-- Müşteri Yorum Kartları -->
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Tasarım sürecinin başından sonuna kadar her detayla titizlikle ilgilendiler. Beklentilerimizin üzerinde bir sonuç ortaya çıktı."</p>
+          </div>
+          <div class="client-info">
+            <h4>Tanyel Kaymak</h4>
+            <span>İnşaat Mühendisi</span>
+            <div class="company">Neva Destek Hizmetleri Mühendislik İnşaat Otomotiv</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Modern ve işlevsel bir tasarım ortaya koydular. Süreç boyunca iletişimleri oldukça profesyoneldi."</p>
+          </div>
+          <div class="client-info">
+            <h4>Yusuf Çinkaya</h4>
+            <span>Mimar</span>
+            <div class="company">Neva Destek Hizmetleri Mühendislik İnşaat Otomotiv</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"İlk görüşmeden teslim sürecine kadar her aşamada oldukça ilgiliydiler. İsteklerimizi dikkate alarak tam hayal ettiğimiz gibi bir yaşam alanı ortaya çıkardılar."</p>
+          </div>
+          <div class="client-info">
+            <h4>Begüm Taşcı</h4>
+            <span>Ev Sahibi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>← Yorumları görmek için kaydırın →</span>
+      </div>
+    </section>
+
+    <!-- İletişim Bölümü -->
+    <section id="iletisim" class="iletisim-main">
+      <h2 class="iletisim-baslik">İletişim</h2>
+      
+      <div class="iletisim-detaylar">
+        <div class="iletisim-sol">
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+            <img src="logo.webp" alt="Logo" style="height: 50px; background: #fff; padding: 4px; border-radius: 4px;" />
+            <span style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: bold;">TWIN EAGLE DESIGN</span>
+          </div>
+          <p>
+            Türkiye'nin her yerine dekorasyon, tadilat ve proje uygulama hizmetleri sunuyoruz. Deneyimli ekibimizle her projeyi titizlikle planlıyor, kaliteli malzeme ve profesyonel işçilik anlayışıyla yaşam ve çalışma alanlarını estetik, fonksiyonel ve modern mekânlara dönüştürüyoruz.
+          </p>
+        </div>
+
+        <div class="iletisim-sag">
+          <h3>Hemen Ulaşın</h3>
+          <a href="tel:+905374455055" class="tel-no">+90 537 445 50 55</a>
+          <a href="mailto:twineagledesign@gmail.com" class="mail-adres">twineagledesign@gmail.com</a>
+          
+          <a href="https://wa.me/905374455055" target="_blank" class="whatsapp-btn" style="display: inline-flex; margin-top: 10px;">WhatsApp'tan Mesaj Atın</a>
+        </div>
+      </div>
+
+      <div class="footer-alt">
+        <span>&copy; 2026 Twin Eagle Design İç Dekorasyon ve Design. Tüm Hakları Saklıdır.</span>
+        <a href="#anasayfa" style="color: #ddd; text-decoration: none;">Başa Dön &uarr;</a>
+      </div>
+    </section>
+
+    <!-- Javascript -->
+    <script>
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const navMenu = document.getElementById('nav-menu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      hamburgerBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+      });
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+        });
+      });
+
+      /* Lightbox İşlevselliği */
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const closeBtn = document.getElementById('lightboxClose');
+      const imgContainers = document.querySelectorAll('.hizmet-img-container');
+
+      imgContainers.exceptions = [];
+      imgContainers.forEach(container => {
+        container.addEventListener('click', () => {
+          const img = container.querySelector('img');
+          modal.classList.add('active');
+          modalImg.src = img.src;
+        });
+      });
+
+      closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    </script> 
+</body>
+</html>
